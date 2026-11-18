@@ -19,6 +19,9 @@ TARGET_SCREEN_DENSITY := 480
 
 # Kernel
 TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_PAGANI_DTB=y
+ifneq ($(wildcard prebuilts/kernel-build-tools/linux-x86/bin/depmod),)
+TARGET_KERNEL_ADDITIONAL_FLAGS += DEPMOD=$(abspath prebuilts/kernel-build-tools/linux-x86/bin/depmod)
+endif
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
