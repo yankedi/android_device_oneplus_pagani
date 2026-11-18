@@ -28,5 +28,8 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 # Recovery
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 103
 
+# Keymint
+TARGET_NO_JAVACARD_STRONGBOX := true
+
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/paganic/BoardConfigVendor.mk

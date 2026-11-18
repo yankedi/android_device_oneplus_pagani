@@ -27,6 +27,8 @@ $(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_exten
 $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
 
 # Keymint
+TARGET_NO_JAVACARD_STRONGBOX := true
+ifneq ($(TARGET_NO_JAVACARD_STRONGBOX),true)
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint3-service.strongbox.nxp \
     android.hardware.weaver-service.nxp
@@ -34,6 +36,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/nxp/keymint/generic \
     hardware/nxp/weaver/generic
+endif
 
 # LiveDisplay
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_AF,true)
