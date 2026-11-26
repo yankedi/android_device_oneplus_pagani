@@ -139,15 +139,18 @@ def fixup_oplus_camera_config_disable_blur(ctx, file, file_path, *args, **kwargs
 
 
 def fixup_camera_process_rc(ctx, file, file_path, *args, **kwargs):
-    """Ensure camera_rus directories exist for APS deferred-capture jobs."""
+    """Ensure vendor camera_rus directory exists for APS deferred-capture jobs."""
     path = Path(file_path)
     text = path.read_text(encoding='utf-8')
-    if '/data/system/camera_rus' in text:
+    system_line = '    mkdir /data/system/camera_rus 0777 cameraserver cameraserver\n'
+    if system_line in text:
+        text = text.replace(system_line, '')
+    if '/data/vendor/camera_rus' in text:
+        path.write_text(text, encoding='utf-8')
         return
     anchor = '    mkdir /data/vendor/cam_alog 0777 camera camera\n'
     addition = (
         anchor
-        + '    mkdir /data/system/camera_rus 0777 cameraserver cameraserver\n'
         + '    mkdir /data/vendor/camera_rus 0777 camera camera\n'
     )
     if anchor not in text:

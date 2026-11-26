@@ -78,6 +78,12 @@ odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
 odm/etc/camera/AIAE_Models/AIAEVideoModelMain.bin
 odm/etc/camera/AIAE_Models/AIAEVideoModelTele.bin
 odm/etc/camera/AIAE_Models/AIAEVideoModelWide.bin
+odm/etc/camera/CaliData/stereoParams_golden.bin
+odm/etc/camera/Owl_Algo_model/Owl_Algo_F_FHD.bin
+odm/etc/camera/Owl_Algo_model/Owl_Algo_M_FHD.bin
+odm/etc/camera/Owl_Algo_model/Owl_Algo_M_UHD.bin
+odm/etc/camera/Owl_Algo_model/Owl_Algo_T_FHD.bin
+odm/etc/camera/Owl_Algo_model/Owl_Algo_T_UHD.bin
 odm/etc/camera/aigc/aigc_models/blurDet_sm8750.bin
 odm/etc/camera/aigc/aigc_models/faceSeg_sm8750.bin
 odm/etc/camera/aigc/aigc_models/gfpgan1024_sm8750.bin
@@ -143,6 +149,7 @@ odm/etc/camera/config/paganiTele
 odm/etc/camera/config/pickref_params.xml
 odm/etc/camera/config/quick_visibility_white_list
 odm/etc/camera/config/sr_params.xml
+odm/etc/camera/config/video_ai_proc_cfg.json
 odm/etc/camera/config/video_beauty_default_config
 odm/etc/camera/dng/ColorMatrix1_paganiMain.txt
 odm/etc/camera/dng/ColorMatrix1_paganiTele.txt
@@ -633,6 +640,7 @@ odm/etc/camera/sticker/M_SenseME_Action_5.2.12.model
 odm/etc/camera/AiFace.json
 odm/etc/camera/BodySeg.json
 odm/etc/camera/CameraHWConfiguration.config
+odm/etc/camera/DitherTabU8
 odm/etc/camera/M_FaceAttribute_RGB.model
 odm/etc/camera/Vega_Align_occlusion.model
 odm/etc/camera/Vega_Align_occlusion_snap.model
@@ -659,9 +667,11 @@ odm/etc/camera/capture_lutportrait_params.json
 odm/etc/camera/capture_neonportrait_params.json
 odm/etc/camera/conf_tuning_params.json
 odm/etc/camera/distortionParams.bin
+odm/etc/camera/dolby_vainr_cfg.json
 odm/etc/camera/eis_camera.vcfg
 odm/etc/camera/facesr_ff_v4.3.20_qcom8750_rQsQ_normal@nb_quant_qnn2.25.5_20241106.model
 odm/etc/camera/fb_default
+odm/etc/camera/fb_original
 odm/etc/camera/fdc_cl.cache
 odm/etc/camera/fdc_lite_cl.cache
 odm/etc/camera/fwk_config.json
@@ -671,6 +681,7 @@ odm/etc/camera/main_mapxy_33x25.bin
 odm/etc/camera/media_profiles.xml
 odm/etc/camera/model_fdc.data
 odm/etc/camera/mvg_sat_config.json
+odm/etc/camera/mwcs_model_params.bin
 odm/etc/camera/neon_yuv_LUT_64.bin
 odm/etc/camera/oplus_eis_camera.vcfg
 odm/etc/camera/qnn_binary_9052758122668408981.bin
@@ -685,6 +696,9 @@ odm/etc/camera/tele_inv_mapxy_33x25.bin
 odm/etc/camera/tele_mapxy_33x25.bin
 odm/etc/camera/text_enhance_yuv_v1.tflite
 odm/etc/camera/v10_vamm_sig_norm_0408_8143-SIM.bin
+odm/etc/camera/vainr_cfg.json
+odm/etc/camera/video_ltm.json
+odm/etc/camera/video_ltm_ctrl.json
 odm/etc/camera/wide_inv_padding_mapxy_33x25.bin
 odm/etc/camera/wide_padding_mapxy_33x25.bin
 odm/etc/init/init.camera_process.rc
@@ -700,6 +714,8 @@ odm/lib64/camera/components/com.oplus.node.preview.so
 odm/lib64/camera/components/com.oplus.node.sstabdefer.so
 odm/lib64/camera/components/com.oplus.node.sstabphoto.so
 odm/lib64/camera/components/com.oplus.node.sstabrealt.so
+odm/lib64/camera/components/com.oplus.node.videoainr.so
+odm/lib64/camera/components/com.oplus.node.videoltm.so
 odm/lib64/camera/components/com.oplus.stats.aec.so
 odm/lib64/camera/components/com.oplus.stats.af.so
 odm/lib64/camera/components/com.oplus.stats.awb.so
@@ -748,10 +764,12 @@ odm/lib64/libAncFilter.so
 odm/lib64/libAncHumanSegFigureFusion.so
 odm/lib64/libAncSegBaseSdk.so
 odm/lib64/libAncSegmentSdk.so
+odm/lib64/libAutoFocusCrop.so
 odm/lib64/libBasicTonePhoto.so
 odm/lib64/libBokehPre.so
 odm/lib64/libCS.so
 odm/lib64/libCaptureBokeh.so
+odm/lib64/libColorMark.so
 odm/lib64/libDocRectification.so
 odm/lib64/libEIS.so
 odm/lib64/libEISLive.so
@@ -781,10 +799,13 @@ odm/lib64/libRedeyeReduce.so
 odm/lib64/libSpecRecon.so
 odm/lib64/libSuperRaw.so
 odm/lib64/libUpScale.so
+odm/lib64/libVideoAIProc.so
+odm/lib64/libVideoLTM.so
 odm/lib64/libWaterMark.so
 odm/lib64/lib_rectify.so
 odm/lib64/libaecCustom.so
 odm/lib64/libai_perception_scene_detect.so
+odm/lib64/libaiboost_sydet.so
 odm/lib64/libaisal.so
 odm/lib64/libaisd.so
 odm/lib64/libaisd_fullfov.so
@@ -850,6 +871,7 @@ odm/lib64/liboplusdfx.so
 odm/lib64/libopluspdparam.so
 odm/lib64/liboutils.so
 odm/lib64/libpngwrapper.so
+odm/lib64/libportrait_repair_qnn.so
 odm/lib64/libsat.so
 odm/lib64/libsaveshaderbin.so
 odm/lib64/libsegmentPrePostProc.so
